@@ -46,7 +46,21 @@ However, as this is a passion project, and to save costs, a Standard HDD will be
 
 Once completed, leave the rest of the tabs as default, and then click on Review + Create. 
 
-Ensure that the final validation passes, 
+Ensure that the final validation passes. Once it does, click on the **Create** button to deploy the Virtual Machine. 
+
+![Azure Virtual Machine Review and Create](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/3e8ccc9b-7fee-47a4-adeb-d37bde803905)
+
+Upon clicking create, you will taken to a screen, which looks like this 
+
+
+![Azure Virtual Machine Creation Deployment](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/758203d3-cc08-4d1a-8e9e-95bf83643a6d)
+
+
+Please wait until the deployment is complete. It should take around 3-5 minutes depending on the region, which the resource is being deployed to.
+
+Once the deployment is complete, click on **Go to resource** to be taken to the Overview Section of the newly created Azure Virtual Machine. 
+ 
+![Azure Virtual Machine Creation Deployment Complete](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/4aca9c06-5004-4444-a1ca-d3191fe7e84e)
 
 # Task 2: Connecting to the Windows Virtual Machine 
 
