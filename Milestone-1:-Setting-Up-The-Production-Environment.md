@@ -27,6 +27,12 @@ Note that a Windows VM will be used throughout this project due to its easier co
 
 Conversely, Linux Virtual Machines do not have a Graphical User Interface, and there some extra dependencies to install. Hence a Windows VM is ideal for this project. 
 
+For the username, select a username and input a password. 
+
+For a strong password, it is heavily advised to use password vaults such as Dashlane, LastPass and 1Password for efficient security. 
+
+Make a note of this password, as it will be needed to connect to the virtual machine. 
+
 When provisioning the Virtual Machine, ensure that the checkbox is ticked under the **Licensing** section before continuing. 
 
 ## Disks Tab 
@@ -64,7 +70,49 @@ Once the deployment is complete, click on **Go to resource** to be taken to the 
 
 # Task 2: Connecting to the Windows Virtual Machine 
 
+On the Overview Section of the Azure Virtual Machine, make a note of the Public IP address 
 
+![image](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/22bd94d3-9116-48a5-8604-ea6733c99a3e)
+
+This will be used to connect to the virtual machine. 
+
+There are two ways to connect to a Virtual Machine via a Windows PC. 
+
+## Method 1: Downloading the RDP file 
+
+On the Overview page of the Azure Virtual Machine click on Connect. 
+
+![Azure Virtual Machine Connect 1](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/3938fb3e-e775-4ce8-9f7c-d737afedb412)
+
+On the next page, click on Download RDP file. 
+
+![Azure Virtual Machine Connect 2](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/c0bee462-b37c-4174-b6bc-385e2a67672e)
+
+Once this has been downloaded, navigate to where the file has been downloaded on your PC, and then double-click to open the file. 
+
+Note that you may be presented with this screen, in this case, click connect to connect to the PC. 
+
+![Azure Virtual Machine Connect 3](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/1e41e22f-8405-4f26-8cc1-ae383e157587)
+
+When prompted, enter your password for the username of the virtual machine created. 
+
+After entering the correct password, you may see the following screen. 
+
+![Azure Virtual Machine connect warning](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/7a137829-ff54-4a79-88d3-9567fae9656e)
+
+Click Yes to connect. 
+
+Upon first signing in you may be prompted with these privacy settings. 
+
+![Azure Virtual Machine Privacy Settings](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/c5e3c77b-2402-41a3-b1d5-642c51cb0dd6)
+
+Click No to each of these then click on the Accept button 
+
+There may also be another prompt which will ask if this computer can be discovered on this or other networks. 
+
+![Azure Virtual Machine Networking Prompt](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/a6b33abb-001d-40d2-855c-0835372a173b)
+
+Please click on No. 
 
 # Task 3: Installing SQL Server and SSMS 
 
