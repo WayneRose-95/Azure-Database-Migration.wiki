@@ -229,6 +229,83 @@ Once completed, the `.bak` file should be within this directory like so.
 
 ![Moving  bak file to correct directory](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/9bf290a3-cb74-4bdc-b702-3b74b5007171)
 
+Next, open up SSMS. 
+
+In the Object Explorer window, right click on the Databases section, then select Restore Database. 
+![SSMS Restore Database](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/2f1d8050-b60e-4506-bde9-450a29556ff5)
+
+In the next window, under the Source section, ensure that Device is checked, then click on the ellipses to find the `.bak` file. 
+
+![SSMS Restore Database Window 1](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/0c578909-7cd5-42bf-bd65-540d03f2f370)
+
+In the next window, ensure that the Backup media type is of type File then click on the Add button. 
+
+![SSMS Restore Database Window 2](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/46571e7a-8667-4a0d-907c-2f137ebb9d97)
+
+This will open a separate window in the following directory below as default. 
+
+```
+C:\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER\MSSQL\Backup
+
+```
+
+Select the `.bak` file which has been previously copied into the section, then click the OK button.
+
+![SSMS Restore Database Window 3](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/035af30c-c3b7-47eb-aa1c-fc9f1a9de919)
+
+In the Select backup devices window, ensure that the file pathway is correct, then click on OK to proceed. 
+
+![SSMS Restore Database Window 4](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/d58bdd1e-2ca6-433a-8fbc-04921fba787d)
+
+As a preliminary check, click on the Verify Backup Media to validate the .bak file. 
+
+![SSMS Verify Backup Media](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/fe12f14f-61f3-4b93-984a-67452e4cbe51)
+
+If this is successful, the following output will be shown below. 
+
+![SSMS Verify Backup Media Success](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/28a6ccc8-1b71-4e82-8752-c61be252bbe6)
+
+Next, click on OK to restore the database. 
+
+![SSMS Restore Database Window 5](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/60b500b7-1dcf-4d9d-8f0a-dd7e4e6e92aa)
+
+If done correctly, the following window will be shown 
+
+![SSMS Restore Database Success 1](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/8a0ce14d-c073-4c64-bd64-bdc48e475e3f)
+
+The database will also be shown in the Object Explorer window. 
+
+![SSMS Restore Database Success 2](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/1b40182c-59cd-4b29-9732-5ad740637934)
+
+# Alternate T-SQL Script for Task 4
+
+After moving the .bak file to the following directory below 
+
+```
+C:\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER\MSSQL\Backup
+
+```
+
+Run the following SQL Script to restore the database. 
+
+```
+USE [master]
+RESTORE DATABASE [AdventureWorks2022] FROM  DISK = N'C:\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER\MSSQL\Backup\AdventureWorks2022.bak' WITH  FILE = 1,  NOUNLOAD,  STATS = 5
+
+GO
+
+```
+
+If done successfully, the following outputs will be shown. 
+
+![T-SQL statement usage](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/ba9c283a-3228-4b67-ac4e-a83e78d21b10)
 
 
+Within the Object Explorer window, click on the refresh button to refresh all of the objects. 
+
+The database will now be present. 
+
+The AdventureWorks sample database acts as the on premises database for the fictional company. 
+
+This database will then be migrated to an Azure SQL Database. 
 
