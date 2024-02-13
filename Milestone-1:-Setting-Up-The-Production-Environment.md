@@ -303,9 +303,12 @@ If done successfully, the following outputs will be shown.
 
 Within the Object Explorer window, click on the refresh button to refresh all of the objects. 
 
+![SSMS Refresh Objects](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/a5651359-3641-4121-b841-41eaad6fc368)
+
 The database will now be present. 
 
 The AdventureWorks sample database acts as the on premises database for the fictional company. 
 
 This database will then be migrated to an Azure SQL Database. 
+
 
