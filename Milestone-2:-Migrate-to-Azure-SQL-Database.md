@@ -1,3 +1,9 @@
+# Objectives 
+
+- Provision an Azure SQL Database on Azure to become acquainted with the Platform as a Service Model (PaaS).
+- Utilizing Azure Data Studio's extensions: SQL Server Schema Compare and Azure SQL Migration to migrate an on premises database to an Azure SQL Database. 
+- To understand how to validate a successful migration. 
+
 # Task 1: Set up Azure SQL Database
 
 In the Azure Portal, search for SQL Databases, then click on the **+ Create** button to create a new database. 
