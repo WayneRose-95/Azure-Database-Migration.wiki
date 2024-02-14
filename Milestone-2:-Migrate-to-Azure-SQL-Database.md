@@ -175,4 +175,296 @@ The result of this query will show you that currently none of the tables have an
 
 # Task 5: Data Migration 
 
+In Azure Data Studio, install the Azure SQL Migration Extension below 
+
+![Azure SQL Migration Extension](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/320ae3cb-d765-4296-9dfc-c9eb4539ddae)
+
+Navigate to the active servers.
+
+Right click onto the local SQL Server hosted on the Azure VM and select `Manage`
+
+![Accessing Azure SQL Migration Extension](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/f27d47e9-8f6a-4bb2-b9a1-a0b317219708)
+
+The following window will be present. In this window click on the `Azure SQL Migration` tab, then select the `Migrate to Azure SQL` button. 
+
+![Starting Azure SQL Migration](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/14b3f180-0123-41ad-ae7e-9ee06b313c1f)
+
+## Step 1: Databases For Assessment 
+In this step, choose the Azure SQL Database, for which the data will be migrated to. 
+
+![Azure SQL Migration Step 1](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/864d5abb-960d-4751-aab4-6e054a2f1108)
+
+## Step 2: Assessment Summary and SKU recommendations 
+
+In the next window, there are a couple recommendations as to which Azure SQL Database to migrate to. 
+
+These are shown below. 
+
+![Azure SQL Migration Step 2](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/00a0a221-b556-40d1-88b5-7896867253a0)
+
+Click on the Next button to proceed to the next step. 
+
+## Step 3: Target Platform & Assessment Results 
+
+In this step, the target platform for migration will be selected. 
+
+The recommended database for this instance would be an Azure SQL Database. 
+
+![Azure SQL Migration Step 3](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/62e282a1-5aee-47e9-97a1-656e1d638af0)
+
+This takes advantage of the PaaS architecture whilst reducing the necessary management overhead needed to maintain the Azure SQL Database. 
+
+In the drop down menu, select `Azure SQL Database`.
+
+There will be some extra details shown below. 
+
+![Azure SQL Migration Step 3 Part 2](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/21415ab3-b014-4db7-a918-9a6118e7c8ab)
+
+Note that there is a warning which states the following: 
+
+`Database users mapped with Windows authentication (integrated security) are not supported by Azure SQL Database.` 
+
+When the database is migrated, users will connect to it via either SQL Authentication or Entra ID Authentication.
+
+Windows Authentication is not supported by Azure SQL DB.
+
+## Step 4: Azure SQL Target 
+
+### Preliminary Step: Linking The Azure Account to Azure Data Studio 
+
+Firstly, the Azure Account which contains the necessary resource groups needs to be linked. 
+
+In the window, select the `Link account` button. 
+
+![Azure SQL Migration Step 4 Link Azure Account](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/a8179ec4-ae3a-44ab-a064-3f9ae2252a68)
+
+In the next window, click on `Add an account`
+
+![Azure SQL Migration Step 4 Link Azure Account 2](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/242561fb-0a8e-4dec-9498-bb76cbb298cd)
+
+A web browser window will open, please sign into your Azure Account here. 
+
+Upon successful sign in, the following screenshot will be present. 
+
+![Azure Account Added Successfully](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/99e777a0-b9aa-488a-a2ae-7ca639ea6ced)
+
+Close the browser window to continue with Step 4 
+
+#### SIDENOTE: Warning Message 
+
+Upon linking the Azure Account, there may be prompt which looks like the following message. 
+
+In this case, please re sign into your Azure Account 
+
+![Azure SQL Migration Step 4 Warning Message](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/f227c799-9683-42a9-b8e2-b60d94683f80)
+
+
+After linking the Azure Account to Azure Data Studio, fill in the following fields below with the following outputs 
+
+- Subscription : Your Azure Subscription 
+- Location : The Azure Region 
+- Resource Group : The Resource Group which lies within the Azure Subscription 
+- Azure SQL Database Server : The name of the Azure SQL Database Server 
+- Target user name : The user name used to connect to the Azure SQL Database 
+- Target password : The password of the user name used to connect to the Azure SQL Database
+
+An example is shown below. Note that some of these fields may already be filled in. 
+
+![Azure SQL Migration Step 4 Part 1](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/3ad8f26a-9732-4e34-b2e2-67e406f0dbb3)
+
+Once these fields have been provided, click `connect` to connect to the Azure SQL Database. 
+
+If the connection is successful, then the following validation message will be shown 
+
+![Azure SQL Migration Step 4 Part 2](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/93019209-e7ae-43b8-86ef-30896781aa17)
+
+Ensure that the target database name on the Azure SQL Database server is correct, then click on the `Next` button to proceed. 
+
+## Step 5: Azure Database Migration Service 
+
+The next step, will create an Azure Database Migration Service. 
+
+Fill in the Resource group section with the name of the resource group. 
+
+![Azure SQL Migration Step 5 Part 1](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/2a379d94-f995-4948-9428-ff7be7268d85)
+
+Secondly, if there is no Azure Database Migration Service present, it will need to be created. 
+
+Click on `Create new` to create a new Azure Database Migration Service. 
+
+In the next window, ensure that the resource group name is correct, and set a name for the Database Migration Service. 
+
+![Create Azure DB Migration Service](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/e41d050d-544f-48d7-a8c0-414d7b5bb1b2)
+
+Once complete, click on `Create` to create the Database Migration Service. 
+
+### Setting up Integration Runtime 
+
+After creating the Database Migration Service, integration runtime must be downloaded in order for the Azure Database Migration to work. 
+
+![Setting up Integration Runtime 1](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/dc48d55e-b337-43c6-b557-a99db56bf758)
+
+Follow the steps in order to install Integration Runtime. 
+
+First, click on the link to open the versions to download.
+
+NOTE: You may recieve a prompt screenshot like so: 
+ 
+![Azure Data Studio prompt](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/0fe2d745-762e-4c17-9f25-f5f45805783e)
+
+Click on OK to proceed. 
+
+On the webpage, click on the `Download` button. 
+
+In the next window, select the latest version of integration runtime to download. 
+
+![Selecting Integration Runtime Version](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/04bced00-bd8f-4952-bb0c-c9f8eb068699)
+
+Note that, as of time of writing, the latest version is the version which is highlighted within the screenshot above. 
+Click on Download to proceed. 
+
+Once the download has completed, run the installation wizard. 
+
+Select the desired language, then select Next 
+
+![Integration Runtime Wizard Step 1](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/bd4bef06-244b-4389-a82d-7bb2ed492193)
+
+On the next page, accept the license agreement, then select Next. 
+
+![Integration Runtime Wizard Step 2](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/c1382996-7fba-4a4c-ad79-2550f2c5108a)
+
+On the next window, click Next. 
+
+![Integration Runtime Wizard Step 3](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/20b33f44-80b8-4ea8-aab2-98847a335b28)
+
+In the final window, click Install to install the Integration Runtime. 
+
+![Integration Runtime Wizard Step 4](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/6b44df13-55bb-4b90-b3c5-21da2540fa83)
+
+The installation should take around 2-5 minutes depending on VM size and performance. 
+
+![Integration Runtime Wizard Step 5](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/50809e5b-3775-4743-ba16-aa18e913f51c)
+
+Once complete, click on Finish to exit the wizard. 
+
+![Integration Runtime Wizard Step 6](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/e28236a8-f3aa-49a1-a2fc-25dda2c7df12)
+
+Upon closing the wizard, the integration runtime should have been started up. 
+
+Within the Integration Runtime window, copy and paste one of the Authentication Keys provided in Step 5. 
+
+![Integration Runtime Setup](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/8443cd72-c3d9-4444-91a2-cfbbbf12555a)
+
+Then click on `Register` to register the runtime with the Database Migration Service. 
+
+In the next window, click on `Finish` to set up the node. 
+
+![Integration Runtime Setup 2](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/f8accc7c-7f5f-4276-8bef-b41adf03b021)
+
+It takes around 2-3 minutes to initialize the Integration Runtime. 
+
+Once this is completed, click on `Launch Configuration Manager` to start the Integration Runtime. 
+
+![Integration Runtime Setup 3](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/566e72f5-5edd-49b4-89bd-e6c2734807df)
+
+If this is done successfully, the following window will be present.
+
+![Integration Runtime Success](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/acd728f4-dad2-4767-ae65-f2f018552bab)
+
+Ensure that the integration runtime is running throughout the migration process. 
+
+To ensure that the Database Migration Service is connected properly, head back to the `Create Azure Database Migration Service` 
+
+Then select `Test Connection`. 
+
+If the connection is successful, the following message will be shown. 
+
+![Azure SQL Migration Step 5 Validate Connection](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/74b78c85-5c9a-47f4-9d4f-6a5bd6d51228)
+
+After successful validation, click on `Done` to continue the migration process. 
+
+On the main page of Step 5, fill in the Azure Database Migration Service field with the name given to the created Azure Database Migration Service. 
+
+![Azure SQL Migration Step 5 Part 2](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/fc264dec-7122-44ec-8b6d-3b80319b9202)
+
+Then click Next to continue. 
+
+## Step 6: Data Source Configuration 
+
+In the next step, enter the password for the local SQL Server database. 
+This password is the same password which is used to sign into the Azure Virtual Machine. 
+
+Once this has been done, click on `Run validation` to validate the credentials. 
+
+![Azure SQL Migration Step 6 Part 1](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/356513af-78a1-4be1-9019-6c59e15e3585)
+
+If done successfully, all validation checks should pass. 
+![Azure SQL Migration Step 6 Validation](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/673be388-a77e-40ac-a2d5-139a21ae134b)
+
+
+Next,click on the Edit button to  select the tables on the Source Database to migrate to the Azure SQL Database. 
+![Azure SQL Migration Step 6 Select Tables](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/6cb7ed63-e70f-4ea2-88d9-bb2065bf8e80)
+
+Ensure that 70 tables are selected for migration. Click on Update to select the 70 tables. 
+![Azure SQL Migration Step 6 Edit Tables](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/28b746eb-bbba-46d6-98d6-41ed7e131d4a)
+
+Note that one table, `dbo.ErrorLog` does not exist on the target. This is an empty table used as a way to log errors if they occur.
+As such, it can be ignored for the migration.  
+
+If done successfully, 70 out of 71 of the tables should be ready to migrate. 
+![Azure SQL Migration Step 6 Part 2](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/1edbf5b0-e085-4f76-9016-23f3523ab77c)
+
+Click Next to move onto the final validation step. 
+
+## Step 7: Summary 
+The last step is a summary of what will be migrated. 
+
+Click on Start migration to start the migration process. 
+
+![Azure SQL Migration Step 7 Summary](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/e8b88ff4-1d74-47ff-8bd2-c3cc4dc93fd2)
+
+The migration should start in the background. 
+
+To check the status of the current migration, under the Azure SQL Migration section of the source database, select Migrations. 
+
+Where possible, select an Azure Database Migration Service as shown below 
+
+![Azure SQL Migration Status Check](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/499b61f3-365f-40ba-9ca7-0c39a133c625)
+
+If this has already been chosen, then you can click on the `Refresh` button highlighted above to check the status of the migration. 
+
+If the Database Migration Service has not been selected, please click on the database migration icon to select the service. 
+
+A window such as this will be present. Ensure all fields are entered in correctly, then click `Apply` to apply see the status of the migration. 
+
+![Azure SQL Migration Select Database Migration Service](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/5012ac2a-c49e-4e98-b8db-b5b74e7a0a56)
+
+Typically, the migration takes around 20-30 minutes to complete. 
+
 # Task 6: Validate Migration Success 
+
+To validate the success of the migration, ensure that migration status is listed as `Suceeded` as shown below 
+
+![Azure SQL Migration Validate Success](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/e4cfc332-3b4f-4cde-9837-577a447521a5)
+
+It should also be possible to query a table within the Azure SQL Database to return rows. 
+
+![Azure SQL Migration Validate Success 2](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/aab31a79-b836-44d3-acce-6feb1cc0523c)
+
+
+# Closing Points 
+
+The database has been migrated successfully from an on premises SQL Server running in an Azure VM (IaaS) to an Azure SQL Database (Paas). 
+
+This allows for the database to take advantage of Azure SQL Databases' benefits such as: 
+
+- Managed Service: Automation of  tasks such as patching and backups. Reducing administrative burdens on users. 
+- Scalability: Easily scale resources to meet business requirements 
+- High Availability and Reliability: Database instances can be replicated across Azure Regions 
+- Compatibility and Flexibility: Support for multiple platforms and on premises SQL Servers. 
+- Integration with Azure and Microsoft Services: Easily integrates with Azure services and Microsoft Programs
+
+
+
+
+
