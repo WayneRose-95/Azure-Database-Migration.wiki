@@ -116,4 +116,34 @@ To separate the environments, the Virtual Machine will be deployed to a separate
 
 # Task 4: Automate Backups for Development Database 
 
+In the Object Explorer, right-click on the SQL Server Agent node and then click Start. 
+
+You may be prompted to start the SQL Server Agent, press Yes to proceed. 
+
+![Starting SQL Server Agent Prompt](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/b1a94356-1c88-4721-85f2-24259766b691)
+
+Next, create a credential to be used by the SQL Server Agent. 
+
+The following T-SQL command creates a credential to be used by the SQL Server Agent. 
+
+```
+CREATE CREDENTIAL [YourCredentialName]
+WITH IDENTITY = '[Your Azure Storage Account Name]',
+SECRET = 'Access Key';
+```
+
+An example is shown below. 
+
+![T-SQL Command](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/cfd3782f-d80e-4cb7-8b92-56ad0bff0397)
+
+
+To continue creating a management task in SSMS for periodic backups and configure it to store backups in Azure Blob Storage, follow these steps:
+
+In the Object Explorer, expand the Management node, right-click on Maintenance Plans, and select Maintenance Plan Wizard.
+
+In the first window, click next to proceed to the next window. 
+
+![SQL Server Maintenance Plan Wizard Start](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/5ad8932f-63e3-421d-8c73-4d2312fbfc82)
+
+
 
