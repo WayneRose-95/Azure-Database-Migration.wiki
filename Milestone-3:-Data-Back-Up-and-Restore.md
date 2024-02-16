@@ -36,6 +36,7 @@ In the new window, fill in the File name with the name of the desired file name.
 Ensure that it has the file extension `.bak` in order to be read as a `.bak` file. 
 
 An example is shown below. 
+
 ![Inputting The File Name](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/90c69c0a-9995-492a-9bbc-2367e45ece35)
 
 Click on OK to proceed.
@@ -145,5 +146,82 @@ In the first window, click next to proceed to the next window.
 
 ![SQL Server Maintenance Plan Wizard Start](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/5ad8932f-63e3-421d-8c73-4d2312fbfc82)
 
+In the next window, select the `Change` button to change the schedule of the SQL Server Agent job. 
+
+![Selecting Plan Properties](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/58657898-0af7-42a9-9eef-f0b9a62d4f38)
+
+In the next window, in the drop down menu, select the maintenance task. 
+
+For this example, select `Back Up Database (Full)` task. 
+
+![Selection of Maintenance Task](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/cce4b472-9d7a-44b3-b692-5488472ba6a4)
+
+In the next window, select the order of the maintenance tasks. 
+
+In this case there is only one task, so click on Next to continue. 
+
+![Selection of Maintenance Task order](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/0bbdd635-a5b2-412a-9d95-bdcc0459bee7)
+
+In the next window, select the frequency of the schedule. 
+
+![Scheduling Backups](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/45ab55ac-e386-4029-b8d2-16bc8f7bfe0d)
+
+In the next window, in the Database(s) section, select the dropdown menu. 
+
+![Definition of Back Up Database (Full) Task](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/2ac00770-0340-4378-97ff-65bdb5af1054)
+
+
+This will present the following window below. 
+
+![Databases to Backup](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/9e900ee6-ccde-40be-902f-e0dd2c67d242)
+
+Select the AdventureWorks2022 database. 
+
+![Databases to Backup](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/c4865be4-2492-4a97-b8ad-5d4981659e2a)
+
+In the next window, the following output should be shown. 
+
+![Database to Backup Complete](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/d46a2fdf-9def-42aa-9058-1a24bc0c3bad)
+
+In the Destination tab, fill in the following fields accordingly. 
+
+SQL credential: `your SQL credential` 
+
+The other fields should autofill accordingly. 
+
+![Definition of Back Up Database (Full) Task Definition](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/fdbae36a-a5d6-49eb-a168-330d7e2821e6)
+
+Once completed, click on `Next >` to continue. 
+
+In the next window, click Next to Write the report to a text file. 
+
+Note that the report could also be emailed, to inform teams within certain departments.
+
+Click `next` button to continue.  
+
+![Writing the Report to a Text File or Email](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/df064602-22cb-440e-aac7-46a425f56891)
+
+
+After clicking next, the following review screen will be shown. 
+
+![Maintenance Plan Review](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/d1a4bc95-e969-4f3b-af3e-fcf465f289df)
+
+Click `Finish` to start the Maintenance plan. 
+
+![Full Maintenance Plan Wizard](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/3cffd99e-d36f-4ddb-bdce-40c6bc564337)
+
+Now that the wizard has completed, within the Object Explorer, right click onto the Maintenance Plan created, then select `Execute`
+
+![Database Backup Plan Execute](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/5314127e-82a7-43d1-858f-4e96871a6614)
+
+Upon execution, if successful, the maintenance plan should succeed. 
+
+![Execute Maintenance Plan Success](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/73099bc1-6447-4ed9-8fcd-cd53a5c68fdf)
+
+To validate the successful backup, check the container selected within the Azure Storage Account created earlier. 
+
+The most recent database backup should be present as shown below. 
+
+![AdventureWorks Backup Success](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/ab667ec3-7937-4955-bf85-574fa5cda840)
 
 
