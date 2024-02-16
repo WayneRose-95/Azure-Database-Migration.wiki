@@ -102,9 +102,9 @@ When restoring the database, a point-in-time restore point will be used.
 
 This utilizes the automated backups feature of Azure SQL Database, which allows for databases to be restored from a certain point in time. 
 
-For this example, the database will be restored `2 days` from the point of the corruption to ensure that the data has not been impacted heavily. 
+For this example, the database will be restored `1 day` from the point of the corruption to ensure that the data has not been impacted heavily. 
 
-In the Basics tab, set the point in time restore point to be at least 2 days before the corruption took place. 
+In the Basics tab, set the point in time restore point to be at least 1 day before the corruption took place. 
 
 ![Restoring The Database Basics Settings](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/2499d382-6fa7-4426-95f1-7813fc623cea)
 
@@ -118,7 +118,6 @@ NOTE: Restoration of the Database should take around 1-2 hours.
 ## Post Deployment 
 
 After deploying the new database, open Azure Data Studio, and connect to the restored version. 
-
 
 Run the following SQL Scripts below to confirm that the data has been restored correctly.  
 
