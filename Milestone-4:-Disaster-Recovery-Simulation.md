@@ -133,6 +133,7 @@ FROM [Person].[Password];
 
 #### Output 
 
+![Output From Restored Database Deletion of Data](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/9aee4a1e-dec6-4506-a9e8-a3b248ebb69d)
 
 
 ### Data Corruption 
@@ -148,12 +149,51 @@ FROM [Person].[EmailAddress];
 
 #### Output 
 
+![Output From Restored Database Data Corruption](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/7763b3b1-8034-4167-974f-e7836fe7336f)
+
 
 ## Dropping Original Database Post Deployment 
 
 Once the data has been validated within the restored database, the original database can then be dropped. 
 
 This is done by deleting the old database within the Azure Portal. 
+
+The restored database can then be renamed by connecting to it within SQL Server Management Studio (SSMS)
+
+To drop the original database, within the Azure Portal, navigate to the SQL Databases section. 
+
+![Dropping Original Database](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/1814f6c5-d579-4c23-9fe3-47511870cf4a)
+
+Select the original database, then select `Delete`. 
+
+![Dropping Original Database 2](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/7fc991ce-53b4-4614-ba4f-f75bf4e05f5b)
+
+In the new window type in `delete` to confirm the deletion of the database. 
+
+Note that the following prompt may be present. 
+
+![Dropping Original Database Warning Prompt](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/478e6484-3296-45a9-989c-5ff77d4f14f4)
+
+Click `Delete` to confirm the deletion of the database. 
+
+## Renaming the Restored Database 
+
+Open SSMS, and connect to the Azure SQL Server using SQL Authentication. 
+
+In the Object Explorer, expand the databases section. 
+
+Right click onto the Restored AdventureWorks database, then select Rename. 
+
+Rename the database accordingly. 
+
+![Renaming the Database](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/c4b885d2-4b20-4d04-a82a-92fdead09489)
+
+It may take around 2-3 minutes for the database name change to be reflected within the Azure Portal. 
+
+
+
+
+
 
 
 
