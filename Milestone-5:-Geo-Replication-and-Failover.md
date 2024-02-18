@@ -96,3 +96,7 @@ In this case, the US-East Server is now the primary server.
 
 Select Failover again to fail the servers back to their original roles.
 
+The above procedures help in the disaster recovery strategy for the business. 
+
+Specifically Geo Replication keeps the Azure SQL Database from having a higher levels of availability especially during Planned Maintenance periods. 
+
