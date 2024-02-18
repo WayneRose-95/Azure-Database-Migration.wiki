@@ -50,3 +50,49 @@ In the new page, the Replica field should state `Geo`.
 
 # Task 2: Test Failover and Failback 
 
+In the Azure Portal, navigate to the SQL Server associated with the Restored Production Database. 
+
+Select Failover groups under the Data management pane, and then select Add group to create a new failover group
+
+![Selecting Failover Groups](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/5967fe5d-8216-4628-aae2-a67f85e47cee)
+
+On the Failover group page enter a name for the failover group. 
+
+Then for the Server select your secondary server, not the server on which the primary database resides in.
+
+Leave the rest of the settings as default and click Create.
+
+![Failover Group Deployment](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/ace2db5c-dea6-4b7e-9be6-5ceb6c1b6a9a)
+
+![Failover Group Deployment Complete](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/ae49ff0a-1d91-4f1c-b9af-8b54f9289ca0)
+
+Once completed, navigate to the SQL Server hosted within the secondary region created. In this case the US-East region. 
+
+Under the left hand side pane, under `Data Management` , click on `Failover Groups`.
+
+![Selecting Failover Groups Secondary Region](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/53393e1e-044c-41d6-a5a3-b6018d41c959)
+
+On the next window, select the failover group created earlier. 
+
+![Selecting Failover Group Secondary Region 2](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/65994b58-073c-4393-bab7-52f87cf76e32)
+
+On the next window, select Failover to perform a planned Failover without losing the data within the database. 
+
+![Intialising Failover](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/b37529be-ea5c-4ec0-a8ad-fa13df54311b)
+
+Note that when selecting the Failover button, the following warning may be present 
+
+![Failover Warning](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/254de99c-4aac-445b-83be-b8e1ff030cea)
+
+Click yes to proceed with the failover.
+
+The failover should take around 2-3 minutes. 
+
+If done correctly the two servers should swap roles. 
+
+![Server Swapping After Failover](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/06713ff8-fc04-45be-9e55-77a2ad17991a)
+
+In this case, the US-East Server is now the primary server. 
+
+Select Failover again to fail the servers back to their original roles.
+
