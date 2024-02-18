@@ -96,7 +96,7 @@ From the Azure Portal, navigate to the production database.
 
 In the Overview tab, select restore. 
 
-![Restoring The Database](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/2c04d73d-2ad3-4475-91cd-24fc3901a709)
+![Restoring The Database](https://github.com/WayneRose-95/Azure-Database-Migration/assets/89411656/2b6cc251-8495-43f6-9dca-de5879b5f963)
 
 When restoring the database, a point-in-time restore point will be used. 
 
